@@ -1,6 +1,6 @@
 {
-  "short_name": "{{ name }}",
-  "name": "{{ name }}",
+  "short_name": "Snip Text Landing Page",
+  "name": "Snip Text Landing Page",
   "icons": [
     {
       "src": "/favicon.ico",
