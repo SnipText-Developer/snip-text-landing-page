@@ -9,15 +9,6 @@
 .faq-heading h2 {
   font-size: 32px;
 }
-.faq-star {
-  display: block;
-  width: fit-content;
-  background: var(--accent-soft);
-  border-radius: 11px;
-  color: var(--accent);
-  font-size: 52px;
-  margin-top: 20px;
-}
 .faq-list {
   padding-top: 5px;
 }
@@ -65,9 +56,6 @@
     font-size: 28px;
   }
   .faq-heading h2 br {
-    display: none;
-  }
-  .faq-star {
     display: none;
   }
   .faq-item button {
