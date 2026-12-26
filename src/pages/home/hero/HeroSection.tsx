@@ -1,32 +1,37 @@
 import "./HeroSection.css";
-import ExternalLink from "components/ExternalLink";
-import { snipTextUrl } from "config";
-import type { DemoPreview } from "./demoExamples";
+import type { ReactNode } from "react";
 import MailDemo from "./MailDemo";
-import MailScrollPreview from "./MailScrollPreview";
 
-export default function HeroSection({ preview, onPreviewChange }: {
-  preview: DemoPreview | null;
-  onPreviewChange: (preview: DemoPreview | null) => void;
-}) {
+function GhostMail({ className, body }: { className: string; body: ReactNode }) {
   return (
-    <section className="hero section-wrap" aria-labelledby="hero-title">
-      <div className="hero-content">
-        <h1 id="hero-title">
-          비슷한 메일,
-          <br />
-          <span>매번 다시 쓰고 있나요?</span>
-        </h1>
-        <p className="hero-description">
-          견적 안내나 회의 공지는 같은 양식을 쓰는데도 보낼 때마다 다시 쓰기 번거롭죠.
-          자주 쓰는 메일을 템플릿으로 저장하고 단축어로 불러오세요. 고객명, 금액, 날짜만 바꾸면 새 메일이 완성됩니다.
-        </p>
-        <ExternalLink className="button hero-cta" href={snipTextUrl}>
-          무료로 시작하기
-        </ExternalLink>
+    <div className={`ghost-mail ${className}`} aria-hidden="true">
+      <div className="ghost-mail-title">메일 작성</div>
+      <div className="ghost-mail-field">받는 사람</div>
+      <div className="ghost-mail-field">제목</div>
+      <div className="ghost-mail-body">{body}</div>
+    </div>
+  );
+}
+
+export default function HeroSection() {
+  return (
+    <section className="hero" aria-labelledby="hero-title">
+      <GhostMail className="ghost-mail-start" body="\" />
+      <GhostMail
+        className="ghost-mail-done"
+        body={<>11월 25일 오후 2시에<br />미팅 가능하실까요?</>}
+      />
+      <h1 id="hero-title">
+        한 번 저장한 문장,
+        <br />
+        쓰던 곳에서 바로.
+      </h1>
+      <p className="hero-description">메일을 쓰다가 단축어를 입력하면 저장한 문장이 들어가요.</p>
+      {/* shortcut: no Chrome Web Store URL yet, so the button is visual only; wrap in ExternalLink once it exists. */}
+      <span className="chrome-button chrome-button-light">Chrome에 추가</span>
+      <div className="hero-demo">
+        <MailDemo />
       </div>
-      <MailDemo onPreviewChange={onPreviewChange} />
-      <MailScrollPreview preview={preview} />
     </section>
   );
 }

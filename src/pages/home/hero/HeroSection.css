@@ -1,38 +1,100 @@
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(2rem, 6vw, 5rem);
-  padding-block: clamp(3rem, 8vw, 7rem) 3rem;
-}
-.hero-content {
-  padding-top: clamp(0rem, 4vw, 4rem);
+  position: relative;
+  overflow: hidden;
+  padding: 86px 32px 49px;
+  background: linear-gradient(to bottom, #101b35 0%, #111f3c 48%, #263e69 100%);
+  color: #fff;
+  text-align: center;
 }
 .hero h1 {
-  font-size: clamp(2rem, 4.4vw, 3.75rem);
-  line-height: 1.25;
-  letter-spacing: -0.045em;
-}
-.hero h1 span {
-  color: var(--accent);
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  font-size: clamp(40px, 7vw, 70px);
+  font-weight: 800;
+  line-height: 1.115;
+  letter-spacing: -0.06em;
 }
 .hero-description {
-  max-width: 26rem;
-  margin-top: 1.25rem;
-  color: var(--muted);
-  font-size: 1.0625rem;
-  line-height: 1.75;
+  position: relative;
+  max-width: 760px;
+  margin: 18px auto 0;
+  color: #cad5eb;
+  font-size: 19px;
+  line-height: 30px;
 }
-.hero-cta {
-  margin-top: 1.5rem;
-  background: var(--accent);
-  color: var(--paper);
+.hero .chrome-button {
+  position: relative;
+  margin-top: 24px;
 }
-.hero-cta:hover {
-  background: var(--accent-hover);
+.hero-demo {
+  position: relative;
+  z-index: 1;
+  max-width: 1060px;
+  margin: 47px auto 0;
+  padding: 20px;
+  border: 1px solid #435d86;
+  border-radius: 21px;
+  background: #22385e;
 }
-@media (max-width: 780px) {
+
+.ghost-mail {
+  position: absolute;
+  width: 340px;
+  height: 319px;
+  overflow: hidden;
+  border: 1px solid #8da1c0;
+  border-radius: 11px;
+  background: #dce5f4;
+  color: var(--ink);
+  opacity: 0.63;
+  text-align: left;
+}
+.ghost-mail-start {
+  top: 491px;
+  left: calc(50% - 888px);
+  text-align: right;
+}
+.ghost-mail-done {
+  top: 523px;
+  left: calc(50% + 548px);
+}
+.ghost-mail-title {
+  height: 41px;
+  padding: 8px 19px 0;
+  background: #ccd9ed;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 23px;
+}
+.ghost-mail-field {
+  margin: 0 19px;
+  padding: 7px 0;
+  border-bottom: 1px solid #b9c8df;
+  font-size: 14px;
+  line-height: 21px;
+}
+.ghost-mail-body {
+  padding: 11px 19px;
+  font-size: 17px;
+  line-height: 24px;
+}
+@media (max-width: 1180px) {
+  .ghost-mail {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
   .hero {
-    grid-template-columns: minmax(0, 1fr);
+    padding: 64px 16px 32px;
+  }
+  .hero-description {
+    font-size: 17px;
+    line-height: 27px;
+  }
+  .hero-demo {
+    margin-top: 36px;
+    padding: 10px;
+    border-radius: 16px;
   }
 }
