@@ -1,120 +1,107 @@
 import "./FeaturesSection.css";
 import { motion } from "framer-motion";
-import { useLayoutEffect, useRef } from "react";
+import type { ReactNode } from "react";
 import useReveal from "../useReveal";
-import { demoTemplates, meetingExample, quoteExample, sampleQuoteValues, shortenPreviewValue, type DemoPreview } from "../hero/demoExamples";
-import { FeatureCard } from "./FeatureCard";
-import "./features-motion.css";
-export default function FeaturesSection({ preview }: { preview: DemoPreview | null }) {
-  const sectionRef = useRef<HTMLElement>(null);
 
-  useLayoutEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
+function ShortcutSearch({ label, typed, shortcut, description, extra }: {
+  label: string;
+  typed: string;
+  shortcut: string;
+  description: string;
+  extra?: string;
+}) {
+  return (
+    <div className="feature-mock feature-mock-search">
+      <div className="feature-mock-label">{label}</div>
+      <div className="feature-mock-typed">{typed}</div>
+      <div className="feature-mock-selected">
+        <strong>{shortcut}</strong>
+        <span>{description}</span>
+      </div>
+      {extra && <div className="feature-mock-extra">{extra}</div>}
+    </div>
+  );
+}
 
-    const contents = Array.from(section.querySelectorAll<HTMLElement>(".feature-content"));
-    function matchCardHeights() {
-      const heights = contents.map((content) => {
-        const cardStyle = getComputedStyle(content.parentElement!);
-        const contentHeight = parseFloat(getComputedStyle(content).height);
-        return contentHeight + parseFloat(cardStyle.paddingTop) + parseFloat(cardStyle.paddingBottom);
-      });
-      section?.style.setProperty("--feature-card-height", `${Math.ceil(Math.max(...heights))}px`);
-    }
+const features: { title: string; description: string; tone?: string; visual: ReactNode }[] = [
+  {
+    title: "메일에서 단축어로 삽입",
+    description: "메일을 쓰는 중에 저장한 문장을 불러와요.",
+    visual: (
+      <ShortcutSearch label="메일 본문" typed="\자료전달" shortcut="\자료전달" description="요청하신 자료를 보내드려요." />
+    ),
+  },
+  {
+    title: "다른 입력창에서는 복사",
+    description: "팝업에서 복사해 다른 입력창에 붙여 넣어요.",
+    visual: (
+      <div className="feature-mock-stack">
+        <div className="feature-mock feature-mock-box">
+          <div className="feature-mock-label">확장 프로그램 팝업</div>
+          <div className="feature-mock-copy">
+            <strong>반품 접수 안내</strong>
+            <span className="feature-mock-button">복사</span>
+          </div>
+        </div>
+        <div className="feature-mock feature-mock-box">
+          <div className="feature-mock-label">메시지 입력창</div>
+          <p>반품 접수 방법을 안내드려요.</p>
+        </div>
+      </div>
+    ),
+  },
+  {
+    title: "달라지는 부분만 입력",
+    description: "이름이나 날짜 등 달라지는 필수 항목을 채워요.",
+    tone: "feature-visual-gray",
+    visual: (
+      <div className="feature-mock feature-mock-variables">
+        <div className="feature-mock-label">변수 입력</div>
+        <div className="feature-mock-fields">
+          <div>
+            <span>날짜</span>
+            <div className="feature-mock-input">11월 25일</div>
+          </div>
+          <div>
+            <span>시간</span>
+            <div className="feature-mock-input is-error">예시 · 오후 2시</div>
+          </div>
+        </div>
+        <p className="feature-mock-error">모든 입력칸을 채워 주세요.</p>
+      </div>
+    ),
+  },
+  {
+    title: "한글 단축어로 찾기",
+    description: "한글 단축어의 일부만 입력해도 검색할 수 있어요.",
+    visual: (
+      <ShortcutSearch
+        label="단축어 검색"
+        typed="\미팅"
+        shortcut="\미팅날짜잡자"
+        description="미팅 가능한 시간을 알려주세요."
+        extra="\미팅내용"
+      />
+    ),
+  },
+];
 
-    matchCardHeights();
-    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(matchCardHeights);
-    contents.forEach((content) => observer?.observe(content));
-    window.addEventListener("resize", matchCardHeights);
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener("resize", matchCardHeights);
-    };
-  }, []);
-
-  const values: Record<string, string> = preview?.template === quoteExample && Object.keys(preview.values).length
-    ? preview.values
-    : sampleQuoteValues;
-  const customer = shortenPreviewValue(values.고객명 ?? "{{고객명}}");
-  const amount = shortenPreviewValue(values.금액 ?? "{{금액}}");
-
+export default function FeaturesSection() {
   const reveal = useReveal();
   return (
-    <section ref={sectionRef} className="features section-wrap" id="features">
-      <motion.div {...reveal} className="section-heading">
-        <div className="section-label">단축어와 변수 치환</div>
-        <h2>
-          자주 쓰는 템플릿은 불러오고,
-          <br />
-          달라지는 부분만 채우세요.
-        </h2>
-        <p className="section-description">
-          인사말과 안내 문구를 템플릿으로 저장해 두세요. 메일을 보낼 때는 단축어로 불러와 받는 사람이나 일정처럼 달라지는 값만 채우면 됩니다.
-        </p>
-      </motion.div>
-      <FeatureCard className="feature-card feature-mint" trackClassName="shortcut-track" smooth>
-        <span className="feature-index">단축어</span>
-        <h3>
-          긴 메일도,
-          <br />
-          짧은 단축어 하나로.
-        </h3>
-        <p>
-          메일 본문에 <code>\</code>를 입력한 뒤, 최근 목록에서 <code>{meetingExample.shortcut}</code>를 선택하고 Enter를 눌러 템플릿을 불러오세요.
-        </p>
-        <div className="shortcut-visual shortcut-mail-example" aria-hidden="true">
-          <div className="shortcut-mail-stage shortcut-mail-search">
-            <div className="shortcut-mail-command"><code>\</code><span /></div>
-            <div className="mini-popup-demo shortcut-mail-popup">
-              <div className="mini-popup-heading">최근 사용</div>
-              {demoTemplates.map((template) => (
-                <div
-                  key={template.shortcut}
-                  className={template === meetingExample ? "mini-popup-option shortcut-mail-option-selected" : "mini-popup-option"}>
-                  <strong>{template.shortcut}</strong>
-                  <span>{template.template.replace(/\s+/g, " ")}</span>
-                  {template === meetingExample && <i />}
-                </div>
-              ))}
-              <div className="mini-popup-footer">↑↓ 이동 · Enter 선택</div>
+    <section className="features" id="features" aria-labelledby="features-title">
+      <motion.h2 {...reveal} className="section-title" id="features-title">템플릿을 꺼내 쓰는 방법</motion.h2>
+      <div className="feature-grid">
+        {features.map(({ title, description, tone, visual }) => (
+          <motion.article {...reveal} className="feature-card" key={title}>
+            <h3>{title}</h3>
+            <p>{description}</p>
+            <div className={tone ? `feature-visual ${tone}` : "feature-visual"} aria-hidden="true">
+              {visual}
             </div>
-          </div>
-          <div className="shortcut-mail-stage shortcut-mail-result">
-            {meetingExample.template}
-          </div>
-        </div>
-      </FeatureCard>
-      <FeatureCard className="feature-card feature-peach">
-        <span className="feature-index">변수 치환</span>
-        <h3>
-          고객명과 금액만
-          <br />
-          바꿔 넣으세요.
-        </h3>
-        <p>
-          고객명, 금액처럼 매번 달라지는 부분은 변수로.
-          <br />
-          값을 입력하면 이번에 보낼 메일이 완성됩니다.
-        </p>
-        <div className="variable-visual">
-          <div className="variable-letter">
-            안녕하세요 <span className="animated-variable" data-placeholder="{{고객명}}"><span>{customer}</span></span>님,
-            <br />
-            문의하신 프로젝트 견적은
-            <br />
-            <span className="animated-variable" data-placeholder="{{금액}}"><span>{amount}</span></span>원입니다.
-          </div>
-          <div className="variable-chips">
-            <span>
-              <i /> 고객명
-            </span>
-            <span>
-              <i /> 금액
-            </span>
-            <b>✓ 빠짐없이 확인 완료</b>
-          </div>
-        </div>
-      </FeatureCard>
+          </motion.article>
+        ))}
+      </div>
     </section>
   );
 }

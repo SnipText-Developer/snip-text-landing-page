@@ -1,79 +1,21 @@
 .final-cta {
+  padding-top: 65px;
+  padding-bottom: 63px;
   text-align: center;
-  background: var(--navy);
-  color: var(--paper);
-  padding: 85px 24px 90px;
-  position: relative;
-  overflow: hidden;
-}
-.final-cta > div:last-child {
-  position: relative;
-}
-.final-spark {
-  display: block;
-  color: var(--highlight);
-  font-size: 48px;
-  line-height: 1;
-  margin-bottom: 25px;
-}
-.final-cta .section-label {
-  color: var(--on-navy);
 }
 .final-cta h2 {
-  font-size: 42px;
-  line-height: 1.5;
-  letter-spacing: -2px;
+  color: var(--ink);
+  font-size: clamp(28px, 4.5vw, 45px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.037em;
 }
-.final-cta h2 > span {
-  color: var(--highlight);
-}
-.final-cta p {
-  color: var(--on-navy);
-  font-size: 1rem;
-  margin: 20px 0 28px;
-}
-.button-light {
-  background: var(--highlight);
-  color: var(--navy);
-}
-.button-light:focus-visible {
-  outline-color: var(--highlight);
-}
-.final-note {
-  font-size: 0.875rem;
-  color: var(--on-navy);
-  margin-top: 16px;
-}
-.cta-orbit {
-  position: absolute;
-  border: 1px solid #ffffff08;
-  border-radius: 50%;
-  width: 850px;
-  height: 850px;
-  pointer-events: none;
-}
-.cta-orbit-one {
-  left: -640px;
-  top: -200px;
-}
-.cta-orbit-two {
-  right: -640px;
-  top: -150px;
-}
-@media (max-width: 900px) {
-  .final-cta h2 {
-    font-size: 36px;
-  }
+.final-cta .chrome-button {
+  margin-top: 20px;
 }
 @media (max-width: 600px) {
   .final-cta {
-    padding: 60px 20px;
-  }
-  .final-cta h2 {
-    font-size: 28px;
-    letter-spacing: -1.2px;
-  }
-  .final-spark {
-    font-size: 38px;
+    padding-top: 56px;
+    padding-bottom: 56px;
   }
 }

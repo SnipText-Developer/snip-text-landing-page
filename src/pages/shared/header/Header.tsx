@@ -1,17 +1,16 @@
 import "./Header.css";
-import { Arrow, Logo } from "../Brand";
-import ExternalLink from "components/ExternalLink";
-import { snipTextUrl } from "config";
+import { Logo } from "../Brand";
 
 export default function Header() {
   return (
     <header className="header">
-      <div className="nav-wrap">
-        <Logo />
-        <ExternalLink className="nav-cta" href={snipTextUrl}>
-          무료로 시작하기 <Arrow />
-        </ExternalLink>
-      </div>
+      <Logo />
+      <nav className="header-nav" aria-label="주요 메뉴">
+        <a href="#features">기능 소개</a>
+        <a href="#use-cases">사용 예시</a>
+      </nav>
+      {/* shortcut: visual only until the Chrome Web Store URL exists. */}
+      <span className="chrome-button chrome-button-outline">Chrome에 추가</span>
     </header>
   );
 }
